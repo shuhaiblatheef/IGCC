@@ -59,9 +59,11 @@ const R = {
         <div class="trust rv" style="--d:.85s">${[[20, '+', 'Years of legacy'], [2000, '+', 'Professionals'], [14000, '+', 'B2B agents']].map(t => `<div><b><span data-count="${t[0]}">0</span>${t[1]}</b><small>${t[2]}</small></div>`).join('')}</div>
       </div>
       <div class="h2vis rv" style="--d:.3s">
-        <div class="gframe tilt">
-          <div class="globe gfull" id="globe"><canvas></canvas></div>
-          <div class="orbitc">${['Mainland', 'Free Zone', 'Offshore', 'Corporate PRO', 'Visas', 'Attestation'].map((t, i) => `<div class="oc" style="--a:${i * 60}deg"><span class="chip"><i></i>${t}</span></div>`).join('')}</div>
+        <div class="hcol">
+          <div class="hp hp1 ph"><img src="img/city.webp" alt="Looking over Dubai at sunset"></div>
+          <div class="hp hp2 ph"><img src="img/team.webp" alt="IGCC consultants"></div>
+          <div class="hcard hc1"><small>Free consultation</small><b>30 minutes · In person</b><a href="#book">Pick a day ${ic('arrow')}</a></div>
+          <div class="hcard hc2"><small>Company formation</small><b>Mainland · Free Zone · Offshore</b></div>
         </div>
       </div>
     </div>
@@ -187,7 +189,7 @@ const R = {
     <div class="fside">
       ${head({ eyebrow: 'FAQ', h: b.h })}
       <div class="fcard ph"><img src="img/${img}.webp" alt="" loading="lazy">
-        <div class="fcin"><span class="live"><i></i>IGCC consultants, Dubai</span><h3>Still have a question?</h3><p>Talk to our team on WhatsApp or call ${S.phone}.</p>
+        <div class="fcin"><span class="live">IGCC consultants, Dubai</span><h3>Still have a question?</h3><p>Talk to our team on WhatsApp or call ${S.phone}.</p>
         <div class="fbtns">${btn(['WhatsApp Us', S.WA])}<a class="btn ghost" href="tel:${S.tel}">Call us</a></div></div>
       </div>
     </div>
@@ -201,7 +203,7 @@ const R = {
 
   cta: b => `
   <section class="cta"><div class="wrap"><div class="box rv">
-    <span class="ring"></span><span class="ring"></span><span class="ring"></span>${Array.from({ length: 18 }, (_, i) => `<i class="spark" style="left:${(i * 53) % 100}%;animation-duration:${5 + (i % 5)}s;animation-delay:${(i * .7) % 6}s"></i>`).join('')}
+    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
     <h2 class="split">${b.h}</h2><p>${b.p}</p>${btn(b.cta)}
   </div></div></section>`,
 
@@ -210,7 +212,6 @@ const R = {
     return `
   <section class="phero ${b.gold ? 'gold' : ''}" id="top">
     <div class="bgimg"><img src="${b.img || 'img/skyline.webp'}" alt=""></div>
-    ${ORBIT(key)}
     <div class="wrap">
       <div class="crumb rv"><a href="#home">Home</a> / ${parent ? `<a href="${parent[1]}">${parent[0]}</a> / ` : ''}<span>${navName(key)}</span></div>
       <div class="eyebrow rv">${b.eyebrow}</div>
@@ -399,7 +400,7 @@ function render(key) {
   const DARK = { homehero: 'top', pagehero: 'top', layer: 'slab', chairman: 'slab', steps: 'slab', legacy: 'slab', cta: 'slab', journey: 'jr' };
   app.innerHTML = pg.blocks.map(b => {
     let h = R[b.t] ? R[b.t](b, key) : '';
-    if (DARK[b.t]) h = h.replace(/<section( class=")?/, (m, c) => (c ? `<section class="dk ${DARK[b.t]} ` : `<section class="dk ${DARK[b.t]}"`)).replace(/(<section[^>]*>)/, '$1<div class="stars"></div>');
+    if (DARK[b.t]) h = h.replace(/<section( class=")?/, (m, c) => (c ? `<section class="dk ${DARK[b.t]} ` : `<section class="dk ${DARK[b.t]}"`));
     return h;
   }).join('');
   $$('#nav a').forEach(a => {
@@ -525,6 +526,7 @@ function enhance() {
   }
   if (!rot && $('#h1a', app)) setTimeout(() => $('#h1a', app)?.classList.add('in'), 60);
   const gl = $('#globe', app); if (gl) pageCleanups.push(globe(gl));
+  const hc = $('.hcol', app); if (hc && FINE && !RM) { const mv = e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; hc.style.setProperty('--hx', x.toFixed(3)); hc.style.setProperty('--hy', y.toFixed(3)); }; addEventListener('pointermove', mv); pageCleanups.push(() => removeEventListener('pointermove', mv)); }
   const bm = $('.beams', app); if (bm) { const f = () => beams(bm); f(); addEventListener('resize', f); pageCleanups.push(() => removeEventListener('resize', f)); }
   if ($('#fnd', app)) finder();
   if ($('.journey', app)) { const f = () => { sizeJourney(); onScroll(); }; f(); document.fonts?.ready.then(f); addEventListener('load', f, { once: true }); addEventListener('resize', f); pageCleanups.push(() => removeEventListener('resize', f)); }
@@ -761,7 +763,7 @@ function globe(box) {
       else { const r = .6 + s.z * 1.1; ctx.fillRect(s.x, y, r, r); }
     }
   };
-  requestAnimationFrame(f);
+  /* stars disabled */
 }
 
 /* ───────── global pointer + scroll effects ───────── */

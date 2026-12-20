@@ -753,6 +753,38 @@ mark{background:rgba(227,32,58,.18);color:inherit;border-radius:3px;padding:0 2p
 .hero2 .feat{margin-top:clamp(40px,6vh,70px)}
 @media(max-width:900px){.h2grid{grid-template-columns:1fr}.h2vis{order:-1;margin-top:-20px}.gframe{max-width:300px}.oc{transform:rotate(var(--a)) translateY(-142px) rotate(calc(var(--a) * -1))}.oc .chip{font-size:11px;padding:6px 9px}.hero2{padding-top:110px}.trust{gap:18px}}
 </style>
+
+<!-- Clean look: no dots, stars, grids or orbit rings -->
+<style>
+#bg,.bggrid,#ring,#dot,.stars,.spark,.orbit,.h2beam{display:none!important}
+section.dk,footer.dk{background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(239,43,60,.16),transparent 70%),#0b0708!important}
+.eyebrow:before,.eyebrow:after{display:none!important}
+.eyebrow{gap:0;letter-spacing:.01em}
+.chip i,.jcard:before,.jline b,.marq span:before,.dd a:before{display:none!important}
+.marq .track{gap:48px}.marq span{gap:0}
+.marq span:after{content:"/";margin-left:48px;color:rgba(var(--i),.18);font-weight:400}
+.cta .box:before,.chair .pic:before{display:none!important}
+.viz{background:linear-gradient(180deg,rgba(var(--i),.03),rgba(var(--i),.0)),radial-gradient(circle at 50% 120%,rgba(239,43,60,.12),transparent 60%)!important}
+.chip{gap:0}
+.live{padding:6px 12px}
+.st.on .dot:after{display:none}
+body{cursor:auto}
+/* hero photo collage */
+.hcol{position:relative;height:clamp(420px,46vw,600px)}
+.hp{position:absolute;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.12)}
+.hp.ph{aspect-ratio:auto}
+.hp1{right:0;top:0;width:78%;height:88%;transform:translate(calc(var(--hx,0) * -14px),calc(var(--hy,0) * -10px))}
+.hp2{left:0;bottom:0;width:46%;height:44%;transform:translate(calc(var(--hx,0) * 22px),calc(var(--hy,0) * 16px))}
+.hp1:after{background:linear-gradient(200deg,transparent 45%,rgba(154,24,48,.45)),linear-gradient(0deg,rgba(7,4,5,.35),transparent 40%)!important}
+.hcard{position:absolute;padding:16px 18px;border-radius:16px;background:rgba(18,12,14,.88);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 40px -20px #000;color:#fff;animation:bob 6s ease-in-out infinite}
+.hcard small{display:block;font:600 12px var(--hd);color:#ff8a92}
+.hcard b{display:block;font:600 15px var(--hd);margin-top:4px}
+.hcard a{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font:600 13px var(--hd);color:#fff;text-decoration:none}
+.hcard a svg{width:14px}
+.hc1{right:-10px;bottom:16%;animation-delay:-2s}
+.hc2{left:6%;top:12%}
+@media(max-width:900px){.hcol{height:380px;max-width:520px;margin-inline:auto}.hc1{right:0}.h2vis{order:0;margin-top:30px}}
+</style>
 <script src="content.js"></script>
 <script src="land.js"></script>
 <script src="app.js"></script>
