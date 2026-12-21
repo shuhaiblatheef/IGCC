@@ -817,7 +817,7 @@ function onScroll() {
     cards.forEach((c, i) => c.classList.toggle('on', i === best));
     $('.jcount', sec).textContent = pad(Math.min(best + 1, cards.length - 1)) + ' / ' + pad(cards.length - 1);
   });
-  $$('.introbg', app).forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--iy', ((r.top) * -.18).toFixed(1) + 'px'); });
+  $$('.introbg', app).forEach(el => { if (innerWidth <= 860) { el.style.removeProperty('--iy'); return; } const r = el.getBoundingClientRect(), lim = r.height * .1; el.style.setProperty('--iy', Math.max(-lim, Math.min(lim, r.top * -.12)).toFixed(1) + 'px'); });
   // parallax
   $$('.ph, .wrapic', app).forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--py', ((r.top + r.height / 2 - H / 2) * -.08).toFixed(1) + 'px'); });
   $$('.phero', app).forEach(el => { el.style.setProperty('--py', (y * .25).toFixed(1) + 'px'); el.style.setProperty('--orot', (y * .06).toFixed(1) + 'deg'); });
